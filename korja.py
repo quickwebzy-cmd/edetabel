@@ -177,7 +177,8 @@ def ehita():
         "on_k1": h1 is not None, "on_k7": h7 is not None, "on_k30": h30 is not None,
         "kanalid": read,
     }
-    os.makedirs(os.path.dirname(VALJUND), exist_ok=True)
+    if os.path.dirname(VALJUND):
+        os.makedirs(os.path.dirname(VALJUND), exist_ok=True)
     with open(VALJUND, "w", encoding="utf-8") as f:
         f.write("window.EDETABEL = ")
         json.dump(andmed, f, ensure_ascii=False, separators=(",", ":"))
