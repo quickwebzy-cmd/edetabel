@@ -321,7 +321,7 @@ a.nr:hover { color: var(--sinine); }
           <li>Tellijad ja vaatamised kokku on YouTube'i kanalilehel näidatud numbrid. Üle 1000 tellijaga kanalitel ümardab YouTube tellijate arvu.</li>
           <li>„30 p videod“ on viimase 30 päeva jooksul avaldatud videote vaatamised kokku. Arvesse läheb kuni 15 viimast videot.</li>
           <li id="kasv-selgitus"></li>
-          <li>Nimekirjas on kanalid, mis teevad sisu eesti keeles või on Eestist. Telekanaleid, uudisteportaale ja muusikavideoid siin pole.</li>
+          <li>Nimekirjas on kanalid, mis teevad sisu eesti keeles või on Eestist. Telekanaleid, uudisteportaale ja muusikavideoid siin pole. Firmade kanalid on eraldi filtri „Firmad“ all.</li>
         </ul>
       </div>
       <div class="lisa">
@@ -394,7 +394,7 @@ a.nr:hover { color: var(--sinine); }
   var seis = { kat: 'koik', jarj: kasvVoti || 'v30', otsing: '', koik: false };
 
   document.getElementById('silt-kuupaev').textContent = 'Uuendatud ' + kuupaev(A.uuendatud);
-  document.getElementById('silt-arv').textContent = K.length + ' kanalit';
+  document.getElementById('silt-arv').textContent = K.filter(function (k) { return k.kat !== 'firma'; }).length + ' loojat';
   document.getElementById('kasv-selgitus').textContent = kasvVoti
     ? 'Kasv on kanali vaatamiste arvu muutus. Mõõdame alates ' + kuupaev(A.algus) + '.'
     : 'Kasvu hakkame näitama homsest: täna (' + kuupaev(A.algus) + ') on esimene mõõtmise päev.';
@@ -402,7 +402,7 @@ a.nr:hover { color: var(--sinine); }
   // Poodium
   (function () {
     var voti = kasvVoti || 'v30';
-    var top = K.filter(function (k) { return k[voti] != null; })
+    var top = K.filter(function (k) { return k[voti] != null && k.kat !== 'firma'; })
       .sort(function (a, b) { return b[voti] - a[voti]; }).slice(0, 3);
     document.getElementById('poodium-pealkiri').textContent = kasvVoti ? (A.on_k7 ? 'Nädala tõusjad' : 'Tõusjad') : 'Kuumimad praegu';
     document.getElementById('poodium-selgitus').textContent = kasvVoti
@@ -420,7 +420,7 @@ a.nr:hover { color: var(--sinine); }
 
   // Nädala videod
   (function () {
-    var v = K.filter(function (k) { return k.parim7 && k.parim7.vaatamisi; })
+    var v = K.filter(function (k) { return k.parim7 && k.parim7.vaatamisi && k.kat !== 'firma'; })
       .sort(function (a, b) { return b.parim7.vaatamisi - a.parim7.vaatamisi; }).slice(0, 4);
     if (!v.length) { document.getElementById('videod-osa').hidden = true; return; }
     document.getElementById('videod').innerHTML = v.map(function (k) {
@@ -451,8 +451,8 @@ a.nr:hover { color: var(--sinine); }
   }
 
   function joonista() {
-    var katArv = { koik: K.length };
-    K.forEach(function (k) { katArv[k.kat] = (katArv[k.kat] || 0) + 1; });
+    var katArv = { koik: 0 };
+    K.forEach(function (k) { katArv[k.kat] = (katArv[k.kat] || 0) + 1; if (k.kat !== 'firma') katArv.koik++; });
     var katValikud = [{ voti: 'koik', silt: 'Kõik ' + katArv.koik }];
     ['looja', 'mang', 'podcast', 'firma'].forEach(function (c) {
       if (katArv[c]) katValikud.push({ voti: c, silt: ({ looja: 'Loojad', mang: 'Mängud', podcast: 'Podcastid', firma: 'Firmad' })[c] + ' ' + katArv[c] });
@@ -467,7 +467,7 @@ a.nr:hover { color: var(--sinine); }
 
     var q = seis.otsing.trim().toLowerCase();
     var read = K.filter(function (k) {
-      if (seis.kat !== 'koik' && k.kat !== seis.kat) return false;
+      if (seis.kat === 'koik' ? (k.kat === 'firma' && !q) : k.kat !== seis.kat) return false;
       if (q && (k.nimi || '').toLowerCase().indexOf(q) < 0 && (k.handle || '').toLowerCase().indexOf(q) < 0) return false;
       return true;
     }).sort(function (a, b) {
@@ -512,9 +512,13 @@ a.nr:hover { color: var(--sinine); }
   }
 
   // Ühe kanali kaart: edetabel.clipflow.store/#@kanal
+  // Koht arvutatakse omasuguste seas: loojad loojate, firmad firmade hulgas
+  function omad(k) {
+    return K.filter(function (x) { return (x.kat === 'firma') === (k.kat === 'firma'); });
+  }
   function koht(k, voti) {
     if (k[voti] == null) return null;
-    return K.filter(function (x) { return x[voti] != null && x[voti] > k[voti]; }).length + 1;
+    return omad(k).filter(function (x) { return x[voti] != null && x[voti] > k[voti]; }).length + 1;
   }
   function minuKaart(kerida) {
     var el = document.getElementById('minu');
@@ -530,7 +534,7 @@ a.nr:hover { color: var(--sinine); }
     el.innerHTML = pilt(k).replace('=s88-', '=s176-').replace('width="36" height="36"', 'width="72" height="72"') +
       '<div><h2>' + esc(k.nimi) + '</h2><ul class="minu-kohad">' +
       kohad.filter(function (x) { return x.n; }).map(function (x) {
-        return '<li><b class="num">' + x.n + '.</b>koht ' + K.length + ' kanali seas, ' + x.silt + '</li>';
+        return '<li><b class="num">' + x.n + '.</b>koht ' + omad(k).length + (k.kat === 'firma' ? ' firma' : ' looja') + ' seas, ' + x.silt + '</li>';
       }).join('') + '</ul></div>' +
       '<div class="minu-all"><p>Tahad tabelis kõrgemale? Lühiklipid aitavad pikal videol uute vaatajateni jõuda. ClipFlow teeb esimese näidisklipi tasuta.</p>' +
       '<a class="cta" href="https://clipflow.store" target="_blank" rel="noopener">Küsi tasuta näidist</a>' +
