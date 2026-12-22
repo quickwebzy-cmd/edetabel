@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eesti YouTube'i edetabel</title>
+<meta name="description" content="Kes Eesti YouTube'is praegu kasvab: tellijad, vaatamised ja nädala videod, uuendatud iga päev.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Idee: spordilehe tabeliseis. Suured kitsad kohanumbrid ja üks sinine, kõik muu vaikne. */
+  --paber: #f6f7f9;
+  --pind: #ffffff;
+  --tint: #10151f;
+  --hall: #5c6675;
+  --joon: #dfe3ea;
+  --sinine: #0b5fd6;
+  --sinine-pehme: #e3edfc;
+  --tous: #0b7a45;
+  --langus: #b3261e;
+  --kuva: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --tekst: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paber: #0b0f16;
+    --pind: #131924;
+    --tint: #eef1f6;
+    --hall: #98a2b3;
+    --joon: #232c3b;
+    --sinine: #5c9dff;
+    --sinine-pehme: #16263f;
+    --tous: #4ccb8a;
+    --langus: #ff8a80;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paber: #0b0f16;
+  --pind: #131924;
+  --tint: #eef1f6;
+  --hall: #98a2b3;
+  --joon: #232c3b;
+  --sinine: #5c9dff;
+  --sinine-pehme: #16263f;
+  --tous: #4ccb8a;
+  --langus: #ff8a80;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paber);
+  color: var(--tint);
+  font-family: var(--tekst);
+  font-size: 16px;
+  line-height: 1.45;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--sinine);
+  outline-offset: 2px;
+}
+.leht { max-width: 1120px; margin: 0 auto; padding: 0 20px 64px; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Päis */
+.pais { padding: 28px 0 8px; display: flex; flex-direction: column; gap: 10px; }
+.silt {
+  display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center;
+  font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--hall);
+}
+.silt b { color: var(--sinine); font-weight: 700; }
+h1 {
+  margin: 0;
+  font-family: var(--kuva); font-weight: 800;
+  font-size: clamp(44px, 9vw, 104px); line-height: .92; letter-spacing: -.005em;
+  text-transform: uppercase; text-wrap: balance;
+}
+h1 em { font-style: normal; color: var(--sinine); }
+.sissejuhatus { margin: 0; max-width: 62ch; color: var(--hall); font-size: 17px; }
+
+/* Poodium */
+.osa-pealkiri {
+  margin: 36px 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+}
+.osa-pealkiri h2 {
+  margin: 0; font-family: var(--kuva); font-weight: 800; font-size: 30px; line-height: 1;
+  text-transform: uppercase; letter-spacing: .01em;
+}
+.osa-pealkiri p { margin: 0; color: var(--hall); font-size: 14px; }
+.poodium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.koht {
+  position: relative; overflow: hidden;
+  background: var(--pind); border: 1px solid var(--joon); border-radius: 6px;
+  padding: 16px 16px 16px 92px; min-height: 124px;
+  display: flex; flex-direction: column; justify-content: center; gap: 4px;
+  text-decoration: none;
+}
+.koht:first-child { background: #0b5fd6; border-color: #0b5fd6; color: #fff; }
+.koht:first-child .koht-alam, .koht:first-child .koht-nr { color: rgba(255,255,255,.85); }
+.koht-nr {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+  font-family: var(--kuva); font-weight: 800; font-size: 120px; line-height: 1; color: var(--sinine);
+}
+.koht-nimi { font-weight: 700; font-size: 18px; line-height: 1.2; overflow-wrap: anywhere; }
+.koht-arv { font-family: var(--kuva); font-weight: 800; font-size: 34px; line-height: 1; }
+.koht-alam { font-size: 13px; color: var(--hall); }
+.koht:hover .koht-nimi { text-decoration: underline; }
+
+/* Nädala videod */
+.videod { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.video { text-decoration: none; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.video img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--joon); display: block; }
+.video-pealkiri {
+  font-weight: 600; font-size: 14px; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.video-alam { font-size: 13px; color: var(--hall); }
+.video:hover .video-pealkiri { text-decoration: underline; }
+
+/* ClipFlow pakkumine */
+.pakkumine {
+  margin-top: 36px; padding: 24px 28px; border-radius: 6px;
+  background: #0b5fd6; color: #fff;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
+}
+.pakkumine h2 {
+  margin: 0 0 6px; font-family: var(--kuva); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(30px, 5vw, 48px); line-height: .95; text-wrap: balance;
+}
+.pakkumine p { margin: 0; max-width: 58ch; font-size: 16px; color: rgba(255,255,255,.9); }
+.pakkumine-nupp {
+  flex: none; text-decoration: none; font-weight: 700; font-size: 17px;
+  background: #fff; color: #0b3f91; padding: 14px 22px; border-radius: 999px;
+}
+.pakkumine-nupp:hover { background: #e3edfc; }
+.pakkumine-nupp:focus-visible { outline-color: #fff; }
+
+/* Juhtnupud */
+.juht { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 0 0 12px; }
+.nupud { display: flex; flex-wrap: wrap; gap: 6px; }
+.nupp {
+  font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  padding: 7px 12px; border-radius: 999px;
+  background: var(--pind); color: var(--tint); border: 1px solid var(--joon);
+}
+.nupp:hover { border-color: var(--sinine); }
+.nupp[aria-pressed="true"] { background: var(--tint); color: var(--paber); border-color: var(--tint); }
+.otsing {
+  font: inherit; font-size: 14px; padding: 8px 12px; min-width: 200px; flex: 1 1 200px; max-width: 320px;
+  border-radius: 999px; border: 1px solid var(--joon); background: var(--pind); color: var(--tint);
+}
+.juht-silt { font-size: 13px; font-weight: 600; color: var(--hall); text-transform: uppercase; letter-spacing: .06em; }
+
+/* Tabel */
+.tabel { background: var(--pind); border: 1px solid var(--joon); border-radius: 6px; overflow: hidden; }
+.rida, .tabel-pais {
+  display: grid; align-items: center; gap: 12px;
+  grid-template-columns: 44px minmax(180px, 2.2fr) repeat(4, minmax(84px, 1fr)) minmax(160px, 2fr);
+  padding: 10px 16px;
+}
+.tabel-pais {
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--hall);
+  border-bottom: 2px solid var(--tint); padding-top: 12px; padding-bottom: 8px;
+}
+.tabel-pais .p, .rida .p { text-align: right; }
+.tabel-pais .aktiivne { color: var(--sinine); }
+.rida { border-bottom: 1px solid var(--joon); }
+.rida:last-child { border-bottom: 0; }
+.rida:hover { background: var(--sinine-pehme); }
+.nr { font-family: var(--kuva); font-weight: 800; font-size: 26px; line-height: 1; color: var(--hall); }
+.rida:nth-child(-n+3) .nr { color: var(--sinine); }
+.kanal { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; }
+.kanal img, .kanal .taht {
+  width: 36px; height: 36px; border-radius: 50%; flex: none; background: var(--joon); object-fit: cover;
+}
+.kanal .taht { display: grid; place-items: center; font-weight: 700; color: var(--hall); }
+.kanal-nimi { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kanal-kat { font-size: 12px; color: var(--hall); }
+.kanal:hover .kanal-nimi { text-decoration: underline; }
+.kanal-tekst { min-width: 0; display: flex; flex-direction: column; }
+.arv { font-weight: 600; }
+.arv small { display: block; font-weight: 400; font-size: 12px; color: var(--hall); }
+.arv.aktiivne { color: var(--sinine); }
+.kasv-pluss { color: var(--tous); font-weight: 700; }
+.kasv-miinus { color: var(--langus); font-weight: 700; }
+.tuhi { color: var(--hall); font-weight: 400; }
+.viimane { min-width: 0; font-size: 13px; text-decoration: none; }
+.viimane span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.viimane .aeg { color: var(--hall); font-size: 12px; }
+.viimane:hover span:first-child { text-decoration: underline; }
+.arv small.mobi-silt { display: none; }
+.pole { padding: 28px 16px; color: var(--hall); text-align: center; }
+.rohkem { display: flex; justify-content: center; padding: 14px; }
+.rohkem[hidden] { display: none; }
+
+/* Jalus */
+.jalus { margin-top: 40px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+.jalus h3 { margin: 0 0 6px; font-family: var(--kuva); font-weight: 800; font-size: 22px; text-transform: uppercase; }
+.jalus p, .jalus li { color: var(--hall); font-size: 14px; max-width: 65ch; }
+.jalus ul { margin: 0; padding-left: 18px; }
+.lisa {
+  background: var(--tint); color: var(--paber); border-radius: 6px; padding: 18px;
+  display: flex; flex-direction: column; gap: 8px; align-self: start;
+}
+.lisa h3 { color: var(--paber); }
+.lisa p { color: var(--paber); opacity: .82; margin: 0; }
+.lisa a.cta {
+  align-self: flex-start; margin-top: 4px; text-decoration: none; font-weight: 700; font-size: 14px;
+  background: #0b5fd6; color: #fff; padding: 9px 14px; border-radius: 999px;
+}
+.tegija { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--joon); font-size: 13px; color: var(--hall); }
+.tegija a { color: var(--tint); font-weight: 600; }
+
+@media (max-width: 900px) {
+  .poodium { grid-template-columns: 1fr; }
+  .videod { grid-template-columns: repeat(2, 1fr); }
+  .jalus { grid-template-columns: 1fr; }
+  .tabel-pais { display: none; }
+  .rida {
+    grid-template-columns: 34px 1fr auto; gap: 4px 10px; padding: 12px;
+    grid-template-areas: "nr kanal pea" "nr lisa lisa";
+  }
+  .rida .nr { grid-area: nr; align-self: start; padding-top: 6px; font-size: 22px; }
+  .rida .kanal { grid-area: kanal; }
+  .rida .arv { display: none; }
+  .rida .arv.aktiivne { display: block; grid-area: pea; text-align: right; }
+  .rida .viimane { display: none; }
+  .rida .mobi { grid-area: lisa; display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12px; color: var(--hall); }
+  .rida .arv small.mobi-silt { display: block; }
+}
+@media (min-width: 901px) { .rida .mobi { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .rida, .nupp { transition: background-color .12s ease, border-color .12s ease; }
+}
+</style>
+</head>
+<body>
+<div class="leht">
+  <header class="pais">
+    <div class="silt"><b>Eesti YouTube</b><span id="silt-kuupaev"></span><span id="silt-arv"></span></div>
+    <h1>Kes Eestis <em>praegu</em> kasvab?</h1>
+    <p class="sissejuhatus">Eesti YouTuberite, striimijate ja podcastide tabeliseis. Numbrid on YouTube'i avalikud numbrid ja uuenevad iga päev.</p>
+  </header>
+
+  <section aria-labelledby="poodium-pealkiri">
+    <div class="osa-pealkiri"><h2 id="poodium-pealkiri"></h2><p id="poodium-selgitus"></p></div>
+    <div class="poodium" id="poodium"></div>
+  </section>
+
+  <section aria-labelledby="videod-pealkiri" id="videod-osa">
+    <div class="osa-pealkiri"><h2 id="videod-pealkiri">Nädala videod</h2><p>Viimase 7 päeva enim vaadatud uued videod.</p></div>
+    <div class="videod" id="videod"></div>
+  </section>
+
+  <aside class="pakkumine" aria-labelledby="pakkumine-pealkiri">
+    <div>
+      <h2 id="pakkumine-pealkiri">Tahad oma videotest lühiklippe?</h2>
+      <p>ClipFlow lõikab sinu pikast videost, striimist või podcastist valmis klipid Shortsi, Reelsi ja TikToki jaoks. Subtiitritega. Esimene näidisklipp on tasuta.</p>
+    </div>
+    <a class="pakkumine-nupp" href="https://clipflow.store" target="_blank" rel="noopener">Küsi tasuta näidist</a>
+  </aside>
+
+  <section aria-labelledby="tabel-pealkiri">
+    <div class="osa-pealkiri"><h2 id="tabel-pealkiri">Tabeliseis</h2><p id="tabel-selgitus"></p></div>
+    <div class="juht">
+      <span class="juht-silt" id="kat-silt">Näita</span>
+      <div class="nupud" id="kat-nupud" role="group" aria-labelledby="kat-silt"></div>
+      <input class="otsing" id="otsing" type="search" placeholder="Otsi kanalit" aria-label="Otsi kanalit">
+    </div>
+    <div class="juht">
+      <span class="juht-silt" id="jarj-silt">Järjesta</span>
+      <div class="nupud" id="jarj-nupud" role="group" aria-labelledby="jarj-silt"></div>
+    </div>
+    <div class="tabel">
+      <div class="tabel-pais" id="tabel-pais"></div>
+      <div id="read"></div>
+      <div class="rohkem" id="rohkem" hidden><button class="nupp" id="rohkem-nupp" type="button">Näita kõiki</button></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="jalus">
+      <div>
+        <h3>Kuidas me loeme</h3>
+        <ul>
+          <li>Tellijad ja vaatamised kokku on YouTube'i kanalilehel näidatud numbrid. Üle 1000 tellijaga kanalitel ümardab YouTube tellijate arvu.</li>
+          <li>„30 p videod“ on viimase 30 päeva jooksul avaldatud videote vaatamised kokku. Arvesse läheb kuni 15 viimast videot.</li>
+          <li id="kasv-selgitus"></li>
+          <li>Nimekirjas on kanalid, mis teevad sisu eesti keeles või on Eestist. Telekanaleid, uudisteportaale ja muusikavideoid siin pole.</li>
+        </ul>
+      </div>
+      <div class="lisa">
+        <h3>Sinu kanal puudub?</h3>
+        <p>Nimekiri pole veel täielik. Kirjuta kanali nimi ja lisame selle järgmise uuendusega.</p>
+        <a class="cta" href="mailto:info@clipflow.store?subject=Edetabel%3A%20lisa%20kanal">Lisa kanal</a>
+      </div>
+    </div>
+    <p class="tegija">Tabelit peab <a href="https://clipflow.store" target="_blank" rel="noopener">ClipFlow</a>, kes teeb pikkadest videotest lühiklippe. Leht ei ole YouTube'iga seotud.</p>
+  </footer>
+</div>
+
+<script src="andmed.js"></script>
+<script>
+(function () {
+  var A = window.EDETABEL;
+  if (!A) {
+    document.getElementById('read').innerHTML = '<div class="pole">Andmeid ei õnnestunud laadida. Proovi lehte uuesti avada.</div>';
+    return;
+  }
+  var K = A.kanalid;
+  var nf = new Intl.NumberFormat('et-EE');
+  var KAT = { looja: 'Looja', mang: 'Mängud', podcast: 'Podcast', firma: 'Firma' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function arv(n) { return n == null ? '–' : nf.format(n); }
+  function luhike(n) {
+    if (n == null) return '–';
+    var a = Math.abs(n);
+    if (a >= 1e6) return (n / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace('.', ',') + ' mln';
+    if (a >= 1e4) return Math.round(n / 1e3) + ' tuh';
+    if (a >= 1e3) return (n / 1e3).toFixed(1).replace('.', ',') + ' tuh';
+    return String(n);
+  }
+  function kuupaev(iso) {
+    var p = iso.slice(0, 10).split('-');
+    return Number(p[2]) + '.' + p[1] + '.' + p[0];
+  }
+  function tagasi(iso) {
+    var paevi = Math.floor((new Date(A.uuendatud + 'T23:59:00Z') - new Date(iso)) / 864e5);
+    if (paevi <= 0) return 'täna';
+    if (paevi === 1) return 'eile';
+    if (paevi < 31) return paevi + ' päeva tagasi';
+    if (paevi < 365) return Math.floor(paevi / 30) + ' kuud tagasi';
+    return Math.floor(paevi / 365) + ' a tagasi';
+  }
+  function kanaliLink(k) {
+    return 'https://www.youtube.com/' + (k.handle ? k.handle : 'channel/' + k.id);
+  }
+  function pilt(k) {
+    if (!k.pilt) return '<span class="taht" aria-hidden="true">' + esc((k.nimi || '?').charAt(0).toUpperCase()) + '</span>';
+    return '<img src="' + esc(k.pilt.replace(/=s\d+[^"]*$/, '=s88-c-k-c0x00ffffff-no-rj')) + '" alt="" loading="lazy" width="36" height="36" referrerpolicy="no-referrer">';
+  }
+
+  // Milline kasvunumber on olemas
+  var kasvVoti = A.on_k7 ? 'k7' : (A.paevi >= 1 ? 'kalg' : null);
+  var kasvSilt = A.on_k7 ? 'Kasv 7 p' : (kasvVoti ? 'Kasv ' + A.paevi + ' p' : 'Kasv (homsest)');
+
+  var JARJ = [
+    { voti: 'tellijad', silt: 'Tellijad' },
+    { voti: 'vaatamisi', silt: 'Vaatamisi kokku' },
+    { voti: 'v30', silt: '30 p videod' }
+  ];
+  if (kasvVoti) JARJ.unshift({ voti: kasvVoti, silt: kasvSilt });
+
+  var seis = { kat: 'koik', jarj: kasvVoti || 'v30', otsing: '', koik: false };
+
+  document.getElementById('silt-kuupaev').textContent = 'Uuendatud ' + kuupaev(A.uuendatud);
+  document.getElementById('silt-arv').textContent = K.length + ' kanalit';
+  document.getElementById('kasv-selgitus').textContent = kasvVoti
+    ? 'Kasv on kanali vaatamiste arvu muutus. Mõõdame alates ' + kuupaev(A.algus) + '.'
+    : 'Kasvu hakkame näitama homsest: täna (' + kuupaev(A.algus) + ') on esimene mõõtmise päev.';
+
+  // Poodium
+  (function () {
+    var voti = kasvVoti || 'v30';
+    var top = K.filter(function (k) { return k[voti] != null; })
+      .sort(function (a, b) { return b[voti] - a[voti]; }).slice(0, 3);
+    document.getElementById('poodium-pealkiri').textContent = kasvVoti ? (A.on_k7 ? 'Nädala tõusjad' : 'Tõusjad') : 'Kuumimad praegu';
+    document.getElementById('poodium-selgitus').textContent = kasvVoti
+      ? (A.on_k7 ? 'Enim uusi vaatamisi viimase 7 päevaga.' : 'Enim uusi vaatamisi alates ' + kuupaev(A.algus) + '.')
+      : 'Viimase 30 päeva videod on kogunud kõige rohkem vaatamisi.';
+    document.getElementById('poodium').innerHTML = top.map(function (k, i) {
+      return '<a class="koht" href="' + esc(kanaliLink(k)) + '" target="_blank" rel="noopener">' +
+        '<span class="koht-nr" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<span class="koht-nimi">' + esc(k.nimi) + '</span>' +
+        '<span class="koht-arv num">' + (kasvVoti ? '+' : '') + arv(k[voti]) + '</span>' +
+        '<span class="koht-alam">' + (kasvVoti ? 'uut vaatamist' : 'vaatamist, ' + k.n30 + (k.n30 === 1 ? ' video' : ' videot')) +
+        ' · ' + luhike(k.tellijad) + ' tellijat</span></a>';
+    }).join('');
+  })();
+
+  // Nädala videod
+  (function () {
+    var v = K.filter(function (k) { return k.parim7 && k.parim7.vaatamisi; })
+      .sort(function (a, b) { return b.parim7.vaatamisi - a.parim7.vaatamisi; }).slice(0, 4);
+    if (!v.length) { document.getElementById('videod-osa').hidden = true; return; }
+    document.getElementById('videod').innerHTML = v.map(function (k) {
+      var p = k.parim7;
+      return '<a class="video" href="https://www.youtube.com/watch?v=' + esc(p.id) + '" target="_blank" rel="noopener">' +
+        '<img src="https://i.ytimg.com/vi/' + esc(p.id) + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180">' +
+        '<span class="video-pealkiri">' + esc(p.pealkiri) + '</span>' +
+        '<span class="video-alam num">' + esc(k.nimi) + ' · ' + arv(p.vaatamisi) + ' vaatamist</span></a>';
+    }).join('');
+  })();
+
+  function nupud(el, valikud, praegune, valitud) {
+    el.innerHTML = valikud.map(function (v) {
+      return '<button class="nupp" type="button" data-v="' + esc(v.voti) + '" aria-pressed="' + (v.voti === praegune) + '">' + esc(v.silt) + '</button>';
+    }).join('');
+    el.onclick = function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      valitud(b.getAttribute('data-v'));
+    };
+  }
+
+  function kasvTekst(n) {
+    if (n == null) return '<span class="tuhi">–</span>';
+    if (n > 0) return '<span class="kasv-pluss">+' + arv(n) + '</span>';
+    if (n < 0) return '<span class="kasv-miinus">−' + arv(-n) + '</span>';
+    return '<span class="tuhi">0</span>';
+  }
+
+  function joonista() {
+    var katArv = { koik: K.length };
+    K.forEach(function (k) { katArv[k.kat] = (katArv[k.kat] || 0) + 1; });
+    var katValikud = [{ voti: 'koik', silt: 'Kõik ' + katArv.koik }];
+    ['looja', 'mang', 'podcast', 'firma'].forEach(function (c) {
+      if (katArv[c]) katValikud.push({ voti: c, silt: ({ looja: 'Loojad', mang: 'Mängud', podcast: 'Podcastid', firma: 'Firmad' })[c] + ' ' + katArv[c] });
+    });
+    nupud(document.getElementById('kat-nupud'), katValikud, seis.kat, function (v) { seis.kat = v; seis.koik = false; joonista(); });
+    nupud(document.getElementById('jarj-nupud'), JARJ, seis.jarj, function (v) { seis.jarj = v; joonista(); });
+
+    function pea(voti, silt) { return '<span class="p' + (seis.jarj === voti ? ' aktiivne' : '') + '">' + silt + '</span>'; }
+    document.getElementById('tabel-pais').innerHTML =
+      '<span>#</span><span>Kanal</span>' + pea('tellijad', 'Tellijad') + pea('vaatamisi', 'Vaatamisi') +
+      pea('v30', '30 p videod') + pea(kasvVoti || 'x', kasvSilt) + '<span>Viimane video</span>';
+
+    var q = seis.otsing.trim().toLowerCase();
+    var read = K.filter(function (k) {
+      if (seis.kat !== 'koik' && k.kat !== seis.kat) return false;
+      if (q && (k.nimi || '').toLowerCase().indexOf(q) < 0 && (k.handle || '').toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    }).sort(function (a, b) {
+      var x = a[seis.jarj], y = b[seis.jarj];
+      if (x == null && y == null) return 0;
+      if (x == null) return 1;
+      if (y == null) return -1;
+      return y - x;
+    });
+
+    var jarjSilt = (JARJ.filter(function (j) { return j.voti === seis.jarj; })[0] || {}).silt || '';
+    document.getElementById('tabel-selgitus').textContent = read.length + ' kanalit, järjestatud: ' + jarjSilt.toLowerCase() + '.';
+
+    var piir = seis.koik || q ? read.length : 50;
+    var el = document.getElementById('read');
+    if (!read.length) {
+      el.innerHTML = '<div class="pole">Sellise nimega kanalit tabelis pole. Kirjuta meile ja lisame.</div>';
+    } else {
+      el.innerHTML = read.slice(0, piir).map(function (k, i) {
+        function akt(v) { return seis.jarj === v ? ' aktiivne' : ''; }
+        var kasv = kasvVoti ? kasvTekst(k[kasvVoti]) : '<span class="tuhi">–</span>';
+        var viim = k.viimane
+          ? '<a class="viimane" href="https://www.youtube.com/watch?v=' + esc(k.viimane.id) + '" target="_blank" rel="noopener"><span>' +
+            esc(k.viimane.pealkiri) + '</span><span class="aeg num">' + tagasi(k.viimane.aeg) + ' · ' + luhike(k.viimane.vaatamisi) + ' vaatamist</span></a>'
+          : '<span class="viimane tuhi">–</span>';
+        return '<div class="rida">' +
+          '<span class="nr num">' + (i + 1) + '</span>' +
+          '<a class="kanal" href="' + esc(kanaliLink(k)) + '" target="_blank" rel="noopener">' + pilt(k) +
+            '<span class="kanal-tekst"><span class="kanal-nimi">' + esc(k.nimi) + '</span><span class="kanal-kat">' + esc(KAT[k.kat] || '') + '</span></span></a>' +
+          '<span class="arv p num' + akt('tellijad') + '">' + luhike(k.tellijad) + '<small class="mobi-silt">tellijat</small></span>' +
+          '<span class="arv p num' + akt('vaatamisi') + '">' + luhike(k.vaatamisi) + '<small class="mobi-silt">vaatamist</small></span>' +
+          '<span class="arv p num' + akt('v30') + '">' + luhike(k.v30) + '<small>' + k.n30 + (k.n30 === 1 ? ' video' : ' videot') + '</small></span>' +
+          '<span class="arv p num' + akt(kasvVoti || 'x') + '">' + kasv + '<small class="mobi-silt">' + esc(kasvSilt.toLowerCase()) + '</small></span>' +
+          viim +
+          '<span class="mobi num"><span>' + luhike(k.tellijad) + ' tellijat</span><span>' + luhike(k.vaatamisi) + ' vaatamist</span><span>30 p: ' + luhike(k.v30) + '</span></span>' +
+          '</div>';
+      }).join('');
+    }
+    var rohkem = document.getElementById('rohkem');
+    rohkem.hidden = read.length <= piir;
+    document.getElementById('rohkem-nupp').textContent = 'Näita kõiki ' + read.length + ' kanalit';
+  }
+
+  document.getElementById('rohkem-nupp').onclick = function () { seis.koik = true; joonista(); };
+  document.getElementById('otsing').oninput = function (e) { seis.otsing = e.target.value; joonista(); };
+  joonista();
+})();
+</script>
+</body>
+</html>
