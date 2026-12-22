@@ -1,0 +1,1 @@
+Iga päeva numbrid (tellijad ja vaatamised). Neid kirjutab programm korja.py.
