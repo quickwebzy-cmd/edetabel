@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eesti YouTube'i edetabel</title>
 <meta name="description" content="Kes Eesti YouTube'is praegu kasvab: tellijad, vaatamised ja nädala videod, uuendatud iga päev.">
+<link rel="canonical" href="https://edetabel.clipflow.store/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eesti YouTube'i edetabel: kes praegu kasvab?">
+<meta property="og:description" content="Eesti YouTuberite, striimijate ja podcastide tabeliseis. Uueneb iga päev. Vaata, mitmes sinu kanal on.">
+<meta property="og:url" content="https://edetabel.clipflow.store/">
+<meta property="og:image" content="https://edetabel.clipflow.store/jagamine.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -121,6 +130,25 @@ h1 em { font-style: normal; color: var(--sinine); }
 }
 .video-alam { font-size: 13px; color: var(--hall); }
 .video:hover .video-pealkiri { text-decoration: underline; }
+
+/* Ühe kanali kaart (avaneb lingiga #@kanal) */
+.minu {
+  margin-top: 24px; padding: 20px 24px; border-radius: 6px;
+  background: var(--pind); border: 2px solid var(--sinine);
+  display: grid; grid-template-columns: auto 1fr; gap: 16px 20px; align-items: center;
+}
+.minu[hidden] { display: none; }
+.minu img, .minu .taht { width: 72px; height: 72px; border-radius: 50%; background: var(--joon); object-fit: cover; }
+.minu .taht { display: grid; place-items: center; font-weight: 700; font-size: 28px; color: var(--hall); }
+.minu h2 { margin: 0 0 4px; font-family: var(--kuva); font-weight: 800; font-size: clamp(28px, 4.5vw, 44px); line-height: 1; text-transform: uppercase; overflow-wrap: anywhere; }
+.minu-kohad { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
+.minu-kohad li { font-size: 14px; color: var(--hall); }
+.minu-kohad b { display: block; font-family: var(--kuva); font-weight: 800; font-size: 34px; line-height: 1; color: var(--sinine); }
+.minu-all { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding-top: 14px; border-top: 1px solid var(--joon); }
+.minu-all p { margin: 0; flex: 1 1 260px; font-size: 15px; }
+.minu-all a.cta { text-decoration: none; font-weight: 700; font-size: 15px; background: #0b5fd6; color: #fff; padding: 10px 16px; border-radius: 999px; }
+a.nr { text-decoration: none; }
+a.nr:hover { color: var(--sinine); }
 
 /* ClipFlow pakkumine */
 .pakkumine {
@@ -246,6 +274,8 @@ h1 em { font-style: normal; color: var(--sinine); }
     <h1>Kes Eestis <em>praegu</em> kasvab?</h1>
     <p class="sissejuhatus">Eesti YouTuberite, striimijate ja podcastide tabeliseis. Numbrid on YouTube'i avalikud numbrid ja uuenevad iga päev.</p>
   </header>
+
+  <section class="minu" id="minu" aria-live="polite" hidden></section>
 
   <section aria-labelledby="poodium-pealkiri">
     <div class="osa-pealkiri"><h2 id="poodium-pealkiri"></h2><p id="poodium-selgitus"></p></div>
@@ -464,7 +494,7 @@ h1 em { font-style: normal; color: var(--sinine); }
             esc(k.viimane.pealkiri) + '</span><span class="aeg num">' + tagasi(k.viimane.aeg) + ' · ' + luhike(k.viimane.vaatamisi) + ' vaatamist</span></a>'
           : '<span class="viimane tuhi">–</span>';
         return '<div class="rida">' +
-          '<span class="nr num">' + (i + 1) + '</span>' +
+          '<a class="nr num" href="#' + esc(k.handle || k.id) + '" title="Ava selle kanali kaart">' + (i + 1) + '</a>' +
           '<a class="kanal" href="' + esc(kanaliLink(k)) + '" target="_blank" rel="noopener">' + pilt(k) +
             '<span class="kanal-tekst"><span class="kanal-nimi">' + esc(k.nimi) + '</span><span class="kanal-kat">' + esc(KAT[k.kat] || '') + '</span></span></a>' +
           '<span class="arv p num' + akt('tellijad') + '">' + luhike(k.tellijad) + '<small class="mobi-silt">tellijat</small></span>' +
@@ -480,6 +510,42 @@ h1 em { font-style: normal; color: var(--sinine); }
     rohkem.hidden = read.length <= piir;
     document.getElementById('rohkem-nupp').textContent = 'Näita kõiki ' + read.length + ' kanalit';
   }
+
+  // Ühe kanali kaart: edetabel.clipflow.store/#@kanal
+  function koht(k, voti) {
+    if (k[voti] == null) return null;
+    return K.filter(function (x) { return x[voti] != null && x[voti] > k[voti]; }).length + 1;
+  }
+  function minuKaart(kerida) {
+    var el = document.getElementById('minu');
+    var h = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    var k = h ? K.filter(function (x) { return (x.handle || '').toLowerCase() === h || x.id.toLowerCase() === h; })[0] : null;
+    if (!k) { el.hidden = true; el.innerHTML = ''; return; }
+    var kohad = [
+      { silt: 'tellijate järgi', n: koht(k, 'tellijad') },
+      { silt: 'viimase 30 päeva videote järgi', n: koht(k, 'v30') }
+    ];
+    if (kasvVoti) kohad.push({ silt: 'kasvu järgi', n: koht(k, kasvVoti) });
+    var link = location.origin + location.pathname + '#' + (k.handle || k.id);
+    el.innerHTML = pilt(k).replace('=s88-', '=s176-').replace('width="36" height="36"', 'width="72" height="72"') +
+      '<div><h2>' + esc(k.nimi) + '</h2><ul class="minu-kohad">' +
+      kohad.filter(function (x) { return x.n; }).map(function (x) {
+        return '<li><b class="num">' + x.n + '.</b>koht ' + K.length + ' kanali seas, ' + x.silt + '</li>';
+      }).join('') + '</ul></div>' +
+      '<div class="minu-all"><p>Tahad tabelis kõrgemale? Lühiklipid aitavad pikal videol uute vaatajateni jõuda. ClipFlow teeb esimese näidisklipi tasuta.</p>' +
+      '<a class="cta" href="https://clipflow.store" target="_blank" rel="noopener">Küsi tasuta näidist</a>' +
+      '<button class="nupp" type="button" id="kopeeri">Kopeeri selle kaardi link</button></div>';
+    el.hidden = false;
+    document.getElementById('kopeeri').onclick = function () {
+      var nupp = this;
+      function valmis() { nupp.textContent = 'Link kopeeritud'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).then(valmis, function () { prompt('Kopeeri link:', link); });
+      else prompt('Kopeeri link:', link);
+    };
+    if (kerida) el.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('hashchange', function () { minuKaart(true); });
+  minuKaart(false);
 
   document.getElementById('rohkem-nupp').onclick = function () { seis.koik = true; joonista(); };
   document.getElementById('otsing').oninput = function (e) { seis.otsing = e.target.value; joonista(); };
