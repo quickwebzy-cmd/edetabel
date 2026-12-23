@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumb Eesti YouTuber on suurem? Mäng</title>
+<meta name="description" content="Kaks Eesti YouTuberit, üks küsimus: kummal on rohkem tellijaid? Mitu õiget järjest sina saad?">
+<link rel="canonical" href="{{AADRESS}}/kumb/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kumb Eesti YouTuber on suurem?">
+<meta property="og:description" content="Kaks kanalit, üks küsimus. Mitu õiget järjest sina saad?">
+<meta property="og:url" content="{{AADRESS}}/kumb/">
+<meta property="og:image" content="{{AADRESS}}/jagamine.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --vasak: #0b5fd6; --parem: #10151f; --oige: #0b7a45; --vale: #b3261e;
+  --kuva: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif; --tekst: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: #0b0f16; color: #fff; font-family: var(--tekst); font-size: 16px; line-height: 1.4; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.riba { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 12px 20px; font-size: 15px; }
+.riba h1 { margin: 0; font-family: var(--kuva); font-weight: 800; font-size: 24px; line-height: 1; text-transform: uppercase; }
+.skoor { display: flex; gap: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.skoor b { font-size: 18px; }
+.vali { flex: 1; display: grid; grid-template-columns: 1fr 1fr; position: relative; }
+.pool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px 20px; min-width: 0; transition: background-color .2s ease; }
+.pool.a { background: var(--vasak); }
+.pool.b { background: var(--parem); }
+.pool.oige { background: var(--oige); }
+.pool.vale { background: var(--vale); }
+.pool img { width: clamp(84px, 17vmin, 176px); height: auto; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.16); }
+.nimi { font-family: var(--kuva); font-weight: 800; font-size: clamp(30px, 5.4vmin, 60px); line-height: .95; text-transform: uppercase; overflow-wrap: anywhere; text-wrap: balance; }
+.tellijad { font-family: var(--kuva); font-weight: 800; font-size: clamp(48px, 10vmin, 112px); line-height: .9; font-variant-numeric: tabular-nums; }
+.alam { font-size: 15px; }
+.valik { display: flex; flex-direction: column; gap: 10px; width: min(280px, 100%); }
+button, .nupp { font: inherit; font-weight: 700; font-size: 18px; cursor: pointer; padding: 14px 22px; border-radius: 999px; border: 2px solid #fff; background: transparent; color: #fff; text-decoration: none; text-align: center; }
+button:hover, .nupp:hover { background: rgba(255,255,255,.14); }
+button.tais { background: #fff; color: #10151f; }
+button.tais:hover { background: #dfe8f8; }
+.vs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #10151f; font-family: var(--kuva); font-weight: 800; font-size: 24px; pointer-events: none; }
+.lopp { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 32px 20px; background: var(--vasak); }
+.lopp .suur { font-family: var(--kuva); font-weight: 800; font-size: clamp(110px, 30vmin, 260px); line-height: .8; }
+.lopp h2 { margin: 0; font-family: var(--kuva); font-weight: 800; font-size: clamp(28px, 5vmin, 48px); line-height: 1; text-transform: uppercase; text-wrap: balance; }
+.lopp p { margin: 0; max-width: 46ch; }
+.lopp .nupud { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 6px; }
+[hidden] { display: none !important; }
+.jalus { padding: 10px 20px 14px; font-size: 13px; color: #b6bfcd; display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: center; }
+@media (max-width: 640px) {
+  .vali { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .pool { padding: 14px 16px; gap: 8px; }
+  .riba { padding: 10px 16px; } .riba h1 { font-size: 20px; }
+  .valik { flex-direction: row; width: 100%; max-width: 340px; } .valik button { flex: 1; padding: 13px 8px; }
+  .vs { width: 46px; height: 46px; font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) { .pool { transition: none; } }
+</style>
+</head>
+<body>
+<header class="riba"><h1>Kumb on suurem?</h1><div class="skoor"><span>Järjest <b id="skoor">0</b></span><span>Rekord <b id="rekord">0</b></span></div></header>
+<main class="vali" id="vali">
+  <section class="pool a" id="a"></section>
+  <section class="pool b" id="b"></section>
+  <div class="vs" aria-hidden="true">VS</div>
+</main>
+<section class="lopp" id="lopp" hidden>
+  <p id="lopp-selgitus"></p>
+  <div class="suur num" id="lopp-arv"></div>
+  <h2 id="lopp-tekst" tabindex="-1"></h2>
+  <div class="nupud"><button class="tais" id="uuesti" type="button">Mängi uuesti</button><button id="jaga" type="button">Jaga tulemust</button><a class="nupp" href="../">Vaata edetabelit</a></div>
+</section>
+<p id="teade" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+<footer class="jalus"><span id="seis"></span><a href="../">Eesti YouTube'i edetabel</a><span>Teinud <a href="https://clipflow.store" rel="noopener">ClipFlow</a></span></footer>
+<noscript><p style="padding:20px">Mäng vajab JavaScripti. <a href="../kanal/">Vaata kanalite nimekirja</a>.</p></noscript>
+<script src="../andmed.js"></script>
+<script>
+(function () {
+  var A = window.EDETABEL, $ = function (id) { return document.getElementById(id); };
+  if (!A) { $('vali').innerHTML = '<section class="pool a"><p>Andmeid ei õnnestunud laadida. Proovi lehte uuesti avada.</p></section>'; return; }
+  var KOIK = A.kanalid.filter(function (k) { return k.kat !== 'firma' && k.tellijad >= 1000 && k.pilt; })
+    .sort(function (x, y) { return y.tellijad - x.tellijad; });
+  var nf = new Intl.NumberFormat('et-EE', { useGrouping: true, minimumGroupingDigits: 1 });
+  var arv = function (n) { return nf.format(n); };
+  var rahulik = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var skoor = 0, rekord = 0, a, b, hiljuti = [], lukus = false;
+  try { rekord = +localStorage.getItem('kumb-rekord') || 0; } catch (e) {}
+  $('rekord').textContent = rekord;
+  var p = A.uuendatud.split('-');
+  $('seis').textContent = 'YouTube\u2019i tellijad seisuga ' + (+p[2]) + '.' + p[1] + '.' + p[0];
+
+  // Alguses tuntumad kanalid ja suured vahed, hiljem rohkem kanaleid ja väiksemad vahed
+  function uus(vastane) {
+    var hulk = KOIK.slice(0, Math.min(KOIK.length, 36 + skoor * 7));
+    var minVahe = skoor < 4 ? 1.5 : skoor < 9 ? 1.25 : 1.08;
+    var sobib = hulk.filter(function (k) {
+      if (hiljuti.indexOf(k.id) >= 0) return false;
+      if (!vastane) return true;
+      var s = Math.max(k.tellijad, vastane.tellijad) / Math.min(k.tellijad, vastane.tellijad);
+      return s >= minVahe;
+    });
+    if (!sobib.length) { hiljuti = vastane ? [vastane.id] : []; return uus(vastane); }
+    var k = sobib[Math.floor(Math.random() * sobib.length)];
+    hiljuti.push(k.id); if (hiljuti.length > 16) hiljuti.shift();
+    return k;
+  }
+  function el(silt, klass, tekst) { var e = document.createElement(silt); if (klass) e.className = klass; if (tekst != null) e.textContent = tekst; return e; }
+  function pool(koht, k, peidus) {
+    var s = $(koht); s.className = 'pool ' + koht; s.textContent = '';
+    var img = el('img'); img.alt = ''; img.width = img.height = 176; img.referrerPolicy = 'no-referrer';
+    img.src = k.pilt.replace(/=s\d+.*$/, '=s352-c-k-c0x00ffffff-no-rj');
+    s.append(img, el('div', 'nimi', k.nimi));
+    if (!peidus) { s.append(el('div', 'tellijad', arv(k.tellijad)), el('div', 'alam', 'tellijat')); return; }
+    s.append(el('div', 'alam', 'Kas tellijaid on rohkem või vähem kui kanalil ' + a.nimi + '?'));
+    var v = el('div', 'valik'), r = el('button', 'tais', 'Rohkem'), m = el('button', '', 'Vähem');
+    r.type = m.type = 'button'; r.onclick = function () { vasta(true); }; m.onclick = function () { vasta(false); };
+    v.append(r, m); s.append(v);
+  }
+  function voor(fookus) { pool('a', a, false); pool('b', b, true); lukus = false; if (fookus) $('b').querySelector('button').focus({ preventScroll: true }); }
+  function vasta(rohkem) {
+    if (lukus) return; lukus = true;
+    var oige = rohkem === (b.tellijad > a.tellijad), s = $('b');
+    s.querySelector('.valik').remove(); s.querySelector('.alam').textContent = 'tellijat';
+    var n = el('div', 'tellijad', '0'); s.insertBefore(n, s.querySelector('.alam'));
+    var algus = null, kestus = rahulik ? 1 : 650;
+    function valmis() {
+      n.textContent = arv(b.tellijad); s.classList.add(oige ? 'oige' : 'vale');
+      if (oige) {
+        skoor++; $('skoor').textContent = skoor;
+        if (skoor > rekord) { rekord = skoor; $('rekord').textContent = rekord; try { localStorage.setItem('kumb-rekord', rekord); } catch (e) {} }
+      }
+      $('teade').textContent = (oige ? 'Õige. ' : 'Vale. ') + b.nimi + ': ' + arv(b.tellijad) + ' tellijat.';
+      setTimeout(function () { if (oige) { a = b; b = uus(a); voor(true); } else lopp(); }, oige ? 950 : 1700);
+    }
+    // setTimeout, mitte requestAnimationFrame: taustal olev leht jääks muidu poole peale seisma
+    (function samm() {
+      if (algus === null) algus = Date.now();
+      var t = Math.min(1, (Date.now() - algus) / kestus);
+      n.textContent = arv(Math.round(b.tellijad * (1 - Math.pow(1 - t, 3))));
+      if (t < 1) setTimeout(samm, 16); else valmis();
+    })();
+  }
+  function lopp() {
+    $('vali').hidden = true; $('lopp').hidden = false;
+    $('lopp-selgitus').textContent = b.nimi + ': ' + arv(b.tellijad) + ' tellijat. ' + a.nimi + ': ' + arv(a.tellijad) + '.';
+    $('lopp-arv').textContent = skoor;
+    $('lopp-tekst').textContent = skoor === 0 ? 'Esimene läks mööda' : skoor === 1 ? 'õige vastus' : skoor < 10 ? 'õiget järjest' : 'õiget järjest. Sa tõesti vaatad Eesti YouTube\u2019i';
+    $('lopp-tekst').focus({ preventScroll: true });
+  }
+  function algus() { skoor = 0; $('skoor').textContent = 0; hiljuti = []; a = uus(null); b = uus(a); $('lopp').hidden = true; $('vali').hidden = false; voor(false); $('jaga').textContent = 'Jaga tulemust'; }
+  $('uuesti').onclick = algus;
+  $('jaga').onclick = function () {
+    var url = '{{AADRESS}}/kumb/', t = 'Kumb Eesti YouTuber on suurem? Sain ' + skoor + ' õiget järjest. Palju sina saad?', nupp = this;
+    if (navigator.share) { navigator.share({ text: t, url: url }).catch(function () {}); return; }
+    navigator.clipboard.writeText(t + ' ' + url).then(function () { nupp.textContent = 'Kopeeritud'; }, function () { prompt('Kopeeri:', t + ' ' + url); });
+  };
+  algus();
+})();
+</script>
+</body>
+</html>

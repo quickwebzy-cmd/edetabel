@@ -1,0 +1,160 @@
+{
+ "allikas": "https://videoturundus.ee/eesti-youtuberite-edetabelid/",
+ "seisuga": "2026-12-23",
+ "kokku16": 459084,
+ "kanaleid16": 51,
+ "kanalid": [
+  {
+   "koht": 1,
+   "nimi": "HDTanel",
+   "id": "UCia8TU7KZ3B73YVn6Yt8lAg",
+   "handle": "@HDTanel",
+   "t16": 38804,
+   "t26": 49800
+  },
+  {
+   "koht": 3,
+   "nimi": "Maria Rannaväli",
+   "id": "UCUiboWHLBFwuu0nCVYbRMEA",
+   "handle": "@MariaRannaväli",
+   "t16": 21576,
+   "t26": 46300
+  },
+  {
+   "koht": 5,
+   "nimi": "MarttiHallikTV",
+   "id": "UC2eidg7QL2tqY4NScuryZBg",
+   "handle": "@marttihalliktv",
+   "t16": 18482,
+   "t26": 35800
+  },
+  {
+   "koht": 6,
+   "nimi": "Victoria Villig",
+   "id": "UCutNMHmaEgJT0wgn1hsIWQQ",
+   "handle": "@victoriavillig",
+   "t16": 18392,
+   "t26": 35100
+  },
+  {
+   "koht": 7,
+   "nimi": "Einar Kuusk",
+   "id": "UCb3VL4J6HKi6v8yBi-9UZ2g",
+   "handle": "@EinarKuusk",
+   "t16": 16910,
+   "t26": 23200
+  },
+  {
+   "koht": 8,
+   "nimi": "Mänguväli",
+   "id": "UCb3JUVdREZ-Dvbp-IEg_xDQ",
+   "handle": "@Manguvali",
+   "t16": 16455,
+   "t26": 35400
+  },
+  {
+   "koht": 9,
+   "nimi": "SarioTV",
+   "id": "UCfCq2LrN5CxcLbRyYVPe8dw",
+   "handle": "@SarioTV",
+   "t16": 15993,
+   "t26": 55900
+  },
+  {
+   "koht": 11,
+   "nimi": "HighTechGaming8",
+   "id": "UCnM9dVNMxCLF2py4x2xgNnw",
+   "handle": "@hightechgaming8388",
+   "t16": 14881,
+   "t26": 12400
+  },
+  {
+   "koht": 12,
+   "nimi": "Jennifer Nimmerfeldt",
+   "id": "UCIzG1yk7tM7tR4B7N9p5q7w",
+   "handle": "@JenniferNimmerfeldt",
+   "t16": 14408,
+   "t26": 12300
+  },
+  {
+   "koht": 13,
+   "nimi": "Nele Kirsipuu",
+   "id": "UCAKwItxnORg3pFhl_9tfQ_g",
+   "handle": "@NeleKirsipuu",
+   "t16": 13801,
+   "t26": 30900
+  },
+  {
+   "koht": 14,
+   "nimi": "YouTüübid",
+   "id": "UCh9ZoZB8X8jOFFvvmxbC5TA",
+   "handle": "@YouTüübid",
+   "t16": 13596,
+   "t26": 17700
+  },
+  {
+   "koht": 16,
+   "nimi": "Terminats",
+   "id": "UCLTYefy6AxM6mTkQ6JZhBIQ",
+   "handle": "@terminats",
+   "t16": 12676,
+   "t26": 14600
+  },
+  {
+   "koht": 17,
+   "nimi": "Gregor Lillemets",
+   "id": "UCfsqUe8h3VckUvvDS10sAZw",
+   "handle": "@GregorLillemets",
+   "t16": 12131,
+   "t26": 14400
+  },
+  {
+   "koht": 18,
+   "nimi": "KeerdTrepp",
+   "id": "UCJ4ID4AjPE-x1at7yYIYq_Q",
+   "handle": "@KeerdTrepp",
+   "t16": 9314,
+   "t26": 29900
+  },
+  {
+   "koht": 19,
+   "nimi": "Martin Lapin",
+   "id": "UCy7gCphmWrFwMF9NUHt7P-A",
+   "handle": "@MLTreening",
+   "t16": 9303,
+   "t26": 25100
+  },
+  {
+   "koht": 20,
+   "nimi": "Liisa Pärnpuu",
+   "id": "UCsBMMwcC_B102PC9RsVhaWw",
+   "handle": "@liisavijard",
+   "t16": 7586,
+   "t26": 30800
+  },
+  {
+   "koht": 21,
+   "nimi": "Joosepu prügikanal",
+   "id": "UC3zGcl14Dal34nFBseY7GnA",
+   "handle": "@Joosepu",
+   "t16": 7424,
+   "t26": 8920
+  },
+  {
+   "koht": 22,
+   "nimi": "Artur Rehi",
+   "id": "UC3boa9w_mMa41DJ70sOtRMQ",
+   "handle": "@arturrehi",
+   "t16": 7320,
+   "t26": 733000
+  },
+  {
+   "koht": 25,
+   "nimi": "Laura Rannaväli",
+   "id": "UChB7JeaiRGheUoWis8f1utQ",
+   "handle": "@rannavalilaura",
+   "t16": 6611,
+   "t26": 7390
+  }
+ ]
+}

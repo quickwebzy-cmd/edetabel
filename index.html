@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Eesti YouTube'i edetabel</title>
-<meta name="description" content="Kes Eesti YouTube'is praegu kasvab: tellijad, vaatamised ja nädala videod, uuendatud iga päev.">
+<title>Eesti YouTuberid 2026: TOP edetabel, mis uueneb iga päev</title>
+<meta name="description" content="Eesti YouTuberid, striimijad ja podcastid ühes tabelis: tellijad, vaatamised, nädala videod ja kes praegu kasvab. Uueneb iga päev.">
 <link rel="canonical" href="https://edetabel.clipflow.store/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Eesti YouTube'i edetabel: kes praegu kasvab?">
@@ -92,6 +92,11 @@ h1 {
 h1 em { font-style: normal; color: var(--sinine); }
 .sissejuhatus { margin: 0; max-width: 62ch; color: var(--hall); font-size: 17px; }
 
+.veel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.veel a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 14px; border-radius: 999px; background: var(--pind); border: 1px solid var(--joon); }
+.veel a:hover { border-color: var(--sinine); }
+.veel a:first-child { background: #0b5fd6; border-color: #0b5fd6; color: #fff; }
+
 /* Poodium */
 .osa-pealkiri {
   margin: 36px 0 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
@@ -147,6 +152,7 @@ h1 em { font-style: normal; color: var(--sinine); }
 .minu-all { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; padding-top: 14px; border-top: 1px solid var(--joon); }
 .minu-all p { margin: 0; flex: 1 1 260px; font-size: 15px; }
 .minu-all a.cta { text-decoration: none; font-weight: 700; font-size: 15px; background: linear-gradient(115deg, #5b21d6, #c02fd6); color: #fff; padding: 11px 18px; border-radius: 999px; }
+.minu-all a.paranda { font-size: 14px; color: var(--hall); }
 a.nr { text-decoration: none; }
 a.nr:hover { color: var(--sinine); }
 
@@ -173,6 +179,7 @@ a.nr:hover { color: var(--sinine); }
   font-size: clamp(38px, 6.4vw, 68px); line-height: .92; text-wrap: balance;
 }
 .pakkumine p { margin: 0; max-width: 56ch; font-size: 17px; color: rgba(255,255,255,.94); }
+.pakkumine .pakkumine-vaike { margin-top: 8px; font-size: 14px; }
 .pakkumine-nupp {
   flex: none; text-decoration: none; font-weight: 800; font-size: 19px;
   background: #fff; color: #5b21d6; padding: 17px 28px; border-radius: 999px;
@@ -244,6 +251,11 @@ a.nr:hover { color: var(--sinine); }
 .rohkem { display: flex; justify-content: center; padding: 14px; }
 .rohkem[hidden] { display: none; }
 
+/* Nimekiri HTML-is otsingumootorile ja juhuks, kui JavaScript ei tööta */
+.staatiline { margin: 0; padding: 12px 16px 12px 44px; }
+.staatiline li { padding: 4px 0; }
+.staatiline span { color: var(--hall); margin-left: 10px; font-size: 14px; }
+
 /* Jalus */
 .jalus { margin-top: 40px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
 .jalus h3 { margin: 0 0 6px; font-family: var(--kuva); font-weight: 800; font-size: 22px; text-transform: uppercase; }
@@ -291,6 +303,7 @@ a.nr:hover { color: var(--sinine); }
     <div class="silt"><b>Eesti YouTube</b><span id="silt-kuupaev"></span><span id="silt-arv"></span></div>
     <h1>Kes Eestis <em>praegu</em> kasvab?</h1>
     <p class="sissejuhatus">Eesti YouTuberite, striimijate ja podcastide tabeliseis. Numbrid on YouTube'i avalikud numbrid ja uuenevad iga päev.</p>
+    <nav class="veel" aria-label="Veel edetabeleid"><a href="kumb/">Mängi: kumb on suurem?</a><a href="2016/">2016 vs 2026</a><a href="videod/">Nädala TOP 20 videot</a><a href="podcastid/">Podcastid</a><a href="mangud/">Mängukanalid</a><a href="minecraft/">Minecraft</a></nav>
   </header>
 
   <section class="minu" id="minu" aria-live="polite" hidden></section>
@@ -310,8 +323,9 @@ a.nr:hover { color: var(--sinine); }
       <span class="pakkumine-silt">ClipFlow</span>
       <h2 id="pakkumine-pealkiri">Saa tasuta lühiklipp</h2>
       <p>Lõikame sinu pikast videost, striimist või podcastist valmis klipi Shortsi, Reelsi ja TikToki jaoks. Subtiitritega. Esimene klipp on tasuta.</p>
+      <p class="pakkumine-vaike">Nupp avab valmis kirja. Kui see ei avane, kirjuta info@clipflow.store. Näiteid näed lehel <a href="https://clipflow.store" target="_blank" rel="noopener">clipflow.store</a>.</p>
     </div>
-    <a class="pakkumine-nupp" href="https://clipflow.store" target="_blank" rel="noopener">Küsi tasuta klippi</a>
+    <a class="pakkumine-nupp" id="soov" href="mailto:info@clipflow.store?subject=Tasuta%20n%C3%A4idisklipp">Küsi tasuta klippi</a>
   </aside>
 
   <section aria-labelledby="tabel-pealkiri">
@@ -327,7 +341,7 @@ a.nr:hover { color: var(--sinine); }
     </div>
     <div class="tabel">
       <div class="tabel-pais" id="tabel-pais"></div>
-      <div id="read"></div>
+      <div id="read"><!--STAATILINE-ALGUS--><ol class="staatiline"><li><a href="kanal/donndiy/">Donn DIY</a><span class="num">959 000 tellijat</span></li><li><a href="kanal/arturrehi/">Artur Rehi</a><span class="num">733 000 tellijat</span></li><li><a href="kanal/andreizevakin/">Andrei Zevakin</a><span class="num">193 000 tellijat</span></li><li><a href="kanal/hensugusta/">Hensugusta</a><span class="num">53 600 tellijat</span></li><li><a href="kanal/estmagicz/">EstMagicz</a><span class="num">50 900 tellijat</span></li><li><a href="kanal/hdtanel/">HDTanel</a><span class="num">49 800 tellijat</span></li><li><a href="kanal/livemoments/">Live Moments</a><span class="num">48 100 tellijat</span></li><li><a href="kanal/krispoissyuh/">krispoiss</a><span class="num">46 500 tellijat</span></li><li><a href="kanal/mariarannavali/">Maria Rannaväli</a><span class="num">46 300 tellijat</span></li><li><a href="kanal/thetomsikene/">TheTomsikene</a><span class="num">45 800 tellijat</span></li><li><a href="kanal/ssidni/">Sidni</a><span class="num">44 000 tellijat</span></li><li><a href="kanal/wampiiroja/">Karel Piiroja</a><span class="num">36 700 tellijat</span></li><li><a href="kanal/istoprocent/">Istoprocent</a><span class="num">36 400 tellijat</span></li><li><a href="kanal/millenzials/">MillenZials</a><span class="num">34 000 tellijat</span></li><li><a href="kanal/deanabanananoop/">deanabanana</a><span class="num">32 200 tellijat</span></li><li><a href="kanal/azandchill/">AZ &amp; Chill</a><span class="num">32 100 tellijat</span></li><li><a href="kanal/liisavijard/">Liisa Pärnpuu</a><span class="num">30 800 tellijat</span></li><li><a href="kanal/maiulunekund/">Maiu Lunekund</a><span class="num">30 600 tellijat</span></li><li><a href="kanal/keerdtrepp/">KeerdTrepp</a><span class="num">29 900 tellijat</span></li><li><a href="kanal/lolalapere/">Lolala</a><span class="num">28 300 tellijat</span></li><li><a href="kanal/kozip/">Kozip</a><span class="num">26 800 tellijat</span></li><li><a href="kanal/arimatti_clips/">arimatticlips</a><span class="num">25 800 tellijat</span></li><li><a href="kanal/krispoissmangib/">krispoiss mängib</a><span class="num">25 400 tellijat</span></li><li><a href="kanal/mltreening/">Martin Lapin</a><span class="num">25 100 tellijat</span></li><li><a href="kanal/einarkuusk/">Einar Kuusk</a><span class="num">23 200 tellijat</span></li><li><a href="kanal/miiujahundikutsikad/">Miiu ja Hundikutsikad</a><span class="num">21 600 tellijat</span></li><li><a href="kanal/merkaperka/">MERKAPERKA</a><span class="num">21 100 tellijat</span></li><li><a href="kanal/martenmalluvlog/">Mallu &amp; Märten</a><span class="num">21 000 tellijat</span></li><li><a href="kanal/estonia_man/">Estonia Man</a><span class="num">20 100 tellijat</span></li><li><a href="kanal/airbl4d3/">airbl4d3</a><span class="num">19 300 tellijat</span></li><li><a href="kanal/karinlarven/">Karin</a><span class="num">16 700 tellijat</span></li><li><a href="kanal/tavakodanikustnaisterahvas/">Tavakodanikust Naisterahvas</a><span class="num">16 500 tellijat</span></li><li><a href="kanal/gpdude/">GPDUDE</a><span class="num">16 500 tellijat</span></li><li><a href="kanal/raidmets/">Stiven Raidmets</a><span class="num">16 100 tellijat</span></li><li><a href="kanal/luikkkkk/">Luik</a><span class="num">14 700 tellijat</span></li><li><a href="kanal/ralfpaldermaa/">Ralf Paldermaa</a><span class="num">14 400 tellijat</span></li><li><a href="kanal/salajutud/">Salajutud</a><span class="num">13 700 tellijat</span></li><li><a href="kanal/tonupeit/">Tõnu Peit</a><span class="num">13 200 tellijat</span></li><li><a href="kanal/eestieso/">EESTI ESO</a><span class="num">12 800 tellijat</span></li><li><a href="kanal/ohmyremi/">ohmyremi</a><span class="num">12 700 tellijat</span></li><li><a href="kanal/martinojaste/">Martin Ojaste</a><span class="num">12 700 tellijat</span></li><li><a href="kanal/robinvalting/">Robin Valting</a><span class="num">12 200 tellijat</span></li><li><a href="kanal/tanelrentik9624/">Tanel Rentik</a><span class="num">11 900 tellijat</span></li><li><a href="kanal/aadubirnbaum/">Aadu Birnbaum</a><span class="num">11 900 tellijat</span></li><li><a href="kanal/silver_kuik/">Silver Kuik</a><span class="num">11 900 tellijat</span></li><li><a href="kanal/lappeslive/">LAPPES</a><span class="num">11 600 tellijat</span></li><li><a href="kanal/huumoriklubistandup/">Huumoriklubi</a><span class="num">11 300 tellijat</span></li><li><a href="kanal/kristosiig/">Kristo Siig</a><span class="num">11 200 tellijat</span></li><li><a href="kanal/saadelaser/">LASER TECH</a><span class="num">11 200 tellijat</span></li><li><a href="kanal/johanneslilover/">Johannes Lilover</a><span class="num">10 800 tellijat</span></li></ol><!--STAATILINE-LOPP--></div>
       <div class="rohkem" id="rohkem" hidden><button class="nupp" id="rohkem-nupp" type="button">Näita kõiki</button></div>
     </div>
   </section>
@@ -340,16 +354,16 @@ a.nr:hover { color: var(--sinine); }
           <li>Tellijad ja vaatamised kokku on YouTube'i kanalilehel näidatud numbrid. Üle 1000 tellijaga kanalitel ümardab YouTube tellijate arvu.</li>
           <li>„30 p videod“ on viimase 30 päeva jooksul avaldatud videote vaatamised kokku. Arvesse läheb kuni 15 viimast videot.</li>
           <li id="kasv-selgitus"></li>
-          <li>Nimekirjas on kanalid, mis teevad sisu eesti keeles või on Eestist. Telekanaleid, uudisteportaale ja muusikavideoid siin pole. Firmade kanalid on eraldi filtri „Firmad“ all.</li>
+          <li>Nimekirjas on eestikeelsed kanalid ja tuntud eestlased, kes teevad videoid inglise keeles. Eestis tehtud venekeelseid kanaleid siin praegu ei ole. Telekanaleid, uudisteportaale, asutusi, spordiliite, artistide kanaleid ega tõlgitud või AI-ga tehtud kanaleid me nimekirja ei võta. Firmade kanalid on eraldi filtri „Firmad“ all.</li>
         </ul>
       </div>
       <div class="lisa">
-        <h3>Sinu kanal puudub?</h3>
-        <p>Nimekiri pole veel täielik. Kirjuta kanali nimi ja lisame selle järgmise uuendusega.</p>
-        <a class="cta" href="mailto:info@clipflow.store?subject=Edetabel%3A%20lisa%20kanal">Lisa kanal</a>
+        <h3>Sinu kanal puudub või on valesti?</h3>
+        <p>Nimekiri pole veel täielik. Kirjuta kanali nimi ja lisame, parandame või eemaldame selle.</p>
+        <a class="cta" href="mailto:info@clipflow.store?subject=Edetabel%3A%20lisa%2C%20paranda%20v%C3%B5i%20eemalda%20kanal">Lisa, paranda või eemalda</a>
       </div>
     </div>
-    <p class="tegija">Tabelit peab <a href="https://clipflow.store" target="_blank" rel="noopener">ClipFlow</a>, kes teeb pikkadest videotest lühiklippe. Leht ei ole YouTube'iga seotud.</p>
+    <p class="tegija">Tabelit peab <a href="https://clipflow.store" target="_blank" rel="noopener">ClipFlow</a>, kes teeb pikkadest videotest lühiklippe. Leht ei ole YouTube'iga seotud. <a href="kanal/">Kõik kanalid nimekirjana</a>.</p>
   </footer>
 </div>
 
@@ -394,6 +408,15 @@ a.nr:hover { color: var(--sinine); }
   function kanaliLink(k) {
     return 'https://www.youtube.com/' + (k.handle ? k.handle : 'channel/' + k.id);
   }
+  // Valmis kiri, kus kanali nimi on juba sees
+  function kiri(teema, sisu) {
+    return 'mailto:info@clipflow.store?subject=' + encodeURIComponent(teema) + '&body=' + encodeURIComponent(sisu);
+  }
+  function klipisoov(k, link) {
+    return kiri('Tasuta näidisklipp' + (k ? ': ' + k.nimi : ''),
+      'Tere, Paul!\n\nSoovin tasuta näidisklippi.\nKanal: ' + (k ? k.nimi + '\n' + link : '') + '\n\nVideo, millest klipp teha (kui tead): \n');
+  }
+  document.getElementById('soov').href = klipisoov();
   function pilt(k) {
     if (!k.pilt) return '<span class="taht" aria-hidden="true">' + esc((k.nimi || '?').charAt(0).toUpperCase()) + '</span>';
     return '<img src="' + esc(k.pilt.replace(/=s\d+[^"]*$/, '=s88-c-k-c0x00ffffff-no-rj')) + '" alt="" loading="lazy" width="36" height="36" referrerpolicy="no-referrer">';
@@ -401,7 +424,7 @@ a.nr:hover { color: var(--sinine); }
 
   // Milline kasvunumber on olemas
   var kasvVoti = A.on_k7 ? 'k7' : (A.paevi >= 1 ? 'kalg' : null);
-  var kasvSilt = A.on_k7 ? 'Kasv 7 p' : (kasvVoti ? 'Kasv ' + A.paevi + ' p' : 'Kasv (homsest)');
+  var kasvSilt = A.on_k7 ? 'Kasv 7 p' : (kasvVoti ? 'Kasv ' + A.paevi + ' p' : 'Kasv');
 
   var JARJ = [
     { voti: 'tellijad', silt: 'Tellijad' },
@@ -416,7 +439,7 @@ a.nr:hover { color: var(--sinine); }
   document.getElementById('silt-arv').textContent = K.filter(function (k) { return k.kat !== 'firma'; }).length + ' loojat';
   document.getElementById('kasv-selgitus').textContent = kasvVoti
     ? 'Kasv on kanali vaatamiste arvu muutus. Mõõdame alates ' + kuupaev(A.algus) + '.'
-    : 'Kasvu hakkame näitama homsest: täna (' + kuupaev(A.algus) + ') on esimene mõõtmise päev.';
+    : 'Kasvu näitame kohe, kui teine mõõtmine on käes. Esimene mõõtmine oli ' + kuupaev(A.algus) + '.';
 
   // Poodium
   (function () {
@@ -548,16 +571,18 @@ a.nr:hover { color: var(--sinine); }
       { silt: 'tellijate järgi', n: koht(k, 'tellijad') },
       { silt: 'viimase 30 päeva videote järgi', n: koht(k, 'v30') }
     ];
-    if (kasvVoti) kohad.push({ silt: 'kasvu järgi', n: koht(k, kasvVoti) });
-    var link = location.origin + location.pathname + '#' + (k.handle || k.id);
+    if (kasvVoti && k[kasvVoti] > 0) kohad.push({ silt: 'kasvu järgi', n: koht(k, kasvVoti) });
+    var link = 'https://edetabel.clipflow.store/kanal/' + k.leht + '/';
     el.innerHTML = pilt(k).replace('=s88-', '=s176-').replace('width="36" height="36"', 'width="72" height="72"') +
       '<div><h2>' + esc(k.nimi) + '</h2><ul class="minu-kohad">' +
       kohad.filter(function (x) { return x.n; }).map(function (x) {
         return '<li><b class="num">' + x.n + '.</b>koht ' + omad(k).length + (k.kat === 'firma' ? ' firma' : ' looja') + ' seas, ' + x.silt + '</li>';
       }).join('') + '</ul></div>' +
       '<div class="minu-all"><p>Tahad tabelis kõrgemale? Lühiklipid aitavad pikal videol uute vaatajateni jõuda. ClipFlow teeb esimese näidisklipi tasuta.</p>' +
-      '<a class="cta" href="https://clipflow.store" target="_blank" rel="noopener">Küsi tasuta klippi</a>' +
-      '<button class="nupp" type="button" id="kopeeri">Kopeeri selle kaardi link</button></div>';
+      '<a class="cta" href="' + esc(klipisoov(k, link)) + '">Küsi tasuta klippi</a>' +
+      '<button class="nupp" type="button" id="kopeeri">Kopeeri selle kaardi link</button>' +
+      '<a class="paranda" href="' + esc(kiri('Edetabel: paranda või eemalda ' + k.nimi,
+        'Tere!\n\nKanal: ' + k.nimi + '\n' + link + '\n\nPalun paranda / eemalda (kirjuta, mis on valesti): \n')) + '">Paranda või eemalda</a></div>';
     el.hidden = false;
     document.getElementById('kopeeri').onclick = function () {
       var nupp = this;

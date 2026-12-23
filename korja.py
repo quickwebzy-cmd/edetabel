@@ -15,7 +15,9 @@ import json
 import os
 import sys
 import time
+from urllib.parse import unquote
 
+import lehed
 import yt
 
 SIIN = os.path.dirname(os.path.abspath(__file__))
@@ -149,7 +151,7 @@ def ehita():
         read.append({
             "id": cid,
             "nimi": meta[cid].get("nimi") or k["nimi"],
-            "handle": k.get("handle"),
+            "handle": unquote(k.get("handle") or "") or None,  # YouTube annab täpitähed kujul %C3%A4
             "pilt": k.get("pilt"),
             "kat": meta[cid].get("kategooria") or "looja",
             "tellijad": k.get("tellijad"),
@@ -170,11 +172,13 @@ def ehita():
                        "vaatamisi": parim7["vaatamisi"], "short": parim7.get("short", False)} if parim7 else None,
         })
 
+    lehed.lisa_slugid(read)
     andmed = {
         "uuendatud": uus["kuupaev"],
         "algus": kuupaevad[0],
-        "paevi": (tana - dt.date.fromisoformat(kuupaevad[0])).days,
-        "on_k1": h1 is not None, "on_k7": h7 is not None, "on_k30": h30 is not None,
+        # 0 = kasvu veel ei näidata (teist mõõtmist pole või ükski number ei ole muutunud)
+        "paevi": (tana - dt.date.fromisoformat(kuupaevad[0])).days if any(r["kalg"] for r in read) else 0,
+        "on_k1": h1 is not None, "on_k7": any(r["k7"] for r in read), "on_k30": h30 is not None,
         "kanalid": read,
     }
     if os.path.dirname(VALJUND):
@@ -184,6 +188,8 @@ def ehita():
         json.dump(andmed, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
     print(f"leht: {len(read)} kanalit, uuendatud {uus['kuupaev']}", flush=True)
+    lehed.ehita(andmed, {cid: k.get("videod") or [] for cid, k in uus["kanalid"].items()},
+                os.path.dirname(VALJUND) or ".")
 
 
 if __name__ == "__main__":
