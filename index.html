@@ -95,7 +95,30 @@ h1 em { font-style: normal; color: var(--sinine); }
 .veel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .veel a { text-decoration: none; font-weight: 600; font-size: 15px; padding: 9px 14px; border-radius: 999px; background: var(--pind); border: 1px solid var(--joon); }
 .veel a:hover { border-color: var(--sinine); }
-.veel a:first-child { background: #0b5fd6; border-color: #0b5fd6; color: #fff; }
+
+/* Mäng: üks paar kohe avalehel, edasi lehel /kumb/ */
+.mang { margin-top: 24px; border-radius: 14px; overflow: hidden; background: #10151f; color: #fff; }
+.mang-pais { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 18px 22px; }
+.mang h2 { margin: 0; font-family: var(--kuva); font-weight: 800; font-size: clamp(30px, 5vw, 46px); line-height: .95; text-transform: uppercase; text-wrap: balance; }
+.mang-pais p { margin: 4px 0 0; font-size: 15px; color: #c3cad6; }
+.mang-edasi { flex: none; text-decoration: none; font-weight: 700; font-size: 16px; padding: 12px 20px; border-radius: 999px; background: #fff; color: #10151f; }
+.mang-edasi:hover { background: #dfe8f8; }
+.mang-paar { display: grid; grid-template-columns: 1fr 1fr; }
+.mang-paar[hidden] { display: none; }
+.mang-pool {
+  font: inherit; color: #fff; border: 0; cursor: pointer; min-width: 0; padding: 20px 14px 18px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; background: #0b5fd6;
+}
+.mang-pool + .mang-pool { background: #5b21d6; }
+.mang-pool:not(:disabled):hover { filter: brightness(1.12); }
+.mang-pool:disabled { cursor: default; color: #fff; }
+.mang-pool:focus-visible { outline-color: #fff; outline-offset: -5px; }
+.mang-pool.suurem, .mang-pool + .mang-pool.suurem { background: #0b7a45; }
+.mang-pool.vaiksem, .mang-pool + .mang-pool.vaiksem { background: #39424f; }
+.mang-pool img { width: 84px; height: 84px; border-radius: 50%; background: rgba(255,255,255,.16); }
+.mang-nimi { font-family: var(--kuva); font-weight: 800; font-size: clamp(24px, 4vw, 36px); line-height: 1; text-transform: uppercase; overflow-wrap: anywhere; }
+.mang-arv { font-size: 16px; font-weight: 700; }
+@media (max-width: 640px) { .mang-pool { padding: 18px 8px 16px; } .mang-nimi { font-size: 21px; } }
 
 /* Poodium */
 .osa-pealkiri {
@@ -303,9 +326,16 @@ a.nr:hover { color: var(--sinine); }
     <div class="silt"><b>Eesti YouTube</b><span id="silt-kuupaev"></span><span id="silt-arv"></span></div>
     <h1>Kes Eestis <em>praegu</em> kasvab?</h1>
     <p class="sissejuhatus">Eesti YouTuberite, striimijate ja podcastide tabeliseis. Numbrid on YouTube'i avalikud numbrid ja uuenevad iga päev.</p>
-    <nav class="veel" aria-label="Veel edetabeleid"><a href="kumb/">Mängi: kumb on suurem?</a><a href="2016/">2016 vs 2026</a><a href="videod/">Nädala TOP 20 videot</a><a href="podcastid/">Podcastid</a><a href="mangud/">Mängukanalid</a><a href="minecraft/">Minecraft</a></nav>
+    <nav class="veel" aria-label="Veel edetabeleid"><a href="2016/">2016 vs 2026</a><a href="videod/">Nädala TOP 20 videot</a><a href="podcastid/">Podcastid</a><a href="mangud/">Mängukanalid</a><a href="minecraft/">Minecraft</a></nav>
   </header>
 
+  <section class="mang" aria-labelledby="mang-pealkiri">
+    <div class="mang-pais">
+      <div><h2 id="mang-pealkiri">Kummal on rohkem tellijaid?</h2><p id="mang-seis" role="status">Mitu õiget järjest sina saad?</p></div>
+      <a class="mang-edasi" id="mang-edasi" href="kumb/">Mängi</a>
+    </div>
+    <div class="mang-paar" id="mang-paar" hidden></div>
+  </section>
   <section class="minu" id="minu" aria-live="polite" hidden></section>
 
   <section aria-labelledby="poodium-pealkiri">
@@ -440,6 +470,33 @@ a.nr:hover { color: var(--sinine); }
   document.getElementById('kasv-selgitus').textContent = kasvVoti
     ? 'Kasv on kanali vaatamiste arvu muutus. Mõõdame alates ' + kuupaev(A.algus) + '.'
     : 'Kasvu näitame kohe, kui teine mõõtmine on käes. Esimene mõõtmine oli ' + kuupaev(A.algus) + '.';
+
+  // Mäng: üks paar tuntumate kanalite seast, vahe vähemalt 1,5 korda
+  (function () {
+    var hulk = K.filter(function (k) { return k.kat !== 'firma' && k.pilt && k.tellijad; })
+      .sort(function (x, y) { return y.tellijad - x.tellijad; }).slice(0, 36);
+    if (hulk.length < 10) return;
+    var a = hulk[Math.floor(Math.random() * hulk.length)];
+    var sobib = hulk.filter(function (k) { return Math.max(k.tellijad, a.tellijad) / Math.min(k.tellijad, a.tellijad) >= 1.5; });
+    var paar = [a, sobib[Math.floor(Math.random() * sobib.length)]], el = document.getElementById('mang-paar');
+    el.innerHTML = paar.map(function (k, i) {
+      return '<button class="mang-pool" type="button" data-i="' + i + '">' + pilt(k).replace('=s88-', '=s176-').replace('loading="lazy" width="36" height="36"', 'width="84" height="84"') +
+        '<span class="mang-nimi">' + esc(k.nimi) + '</span><span class="mang-arv num">Vali</span></button>';
+    }).join('');
+    el.hidden = false;
+    document.getElementById('mang-seis').textContent = 'Vajuta kanalile, millel on sinu arvates rohkem tellijaid.';
+    el.onclick = function (e) {
+      var b = e.target.closest('button');
+      if (!b || b.disabled) return;
+      var suur = paar[0].tellijad > paar[1].tellijad ? 0 : 1, oige = Number(b.getAttribute('data-i')) === suur;
+      Array.prototype.forEach.call(el.children, function (n, i) {
+        n.disabled = true; n.classList.add(i === suur ? 'suurem' : 'vaiksem');
+        n.querySelector('.mang-arv').textContent = arv(paar[i].tellijad) + ' tellijat';
+      });
+      document.getElementById('mang-seis').textContent = oige ? 'Õige! Mitu järjest sina saad?' : 'Seekord läks mööda. Proovi uuesti!';
+      document.getElementById('mang-edasi').textContent = 'Mängi edasi';
+    };
+  })();
 
   // Poodium
   (function () {
