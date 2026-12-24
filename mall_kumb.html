@@ -28,20 +28,28 @@ a { color: inherit; }
 .skoor { display: flex; gap: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .skoor b { font-size: 18px; }
 .vali { flex: 1; display: grid; grid-template-columns: 1fr 1fr; position: relative; }
-.pool { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px 20px; min-width: 0; transition: background-color .2s ease; }
+.pool { font: inherit; color: #fff; border: 0; border-radius: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 24px 20px; min-width: 0; transition: background-color .2s ease; }
 .pool.a { background: var(--vasak); }
 .pool.b { background: var(--parem); }
+.pool:not(:disabled):hover { filter: brightness(1.14); }
+.pool:not(:disabled):active { filter: brightness(.94); }
+.pool:disabled { cursor: default; }
+.pool:focus-visible { outline-offset: -6px; }
 .pool.oige { background: var(--oige); }
+.pool.vaiksem { background: #39424f; }
 .pool.vale { background: var(--vale); }
 .pool img { width: clamp(84px, 17vmin, 176px); height: auto; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.16); }
 .nimi { font-family: var(--kuva); font-weight: 800; font-size: clamp(30px, 5.4vmin, 60px); line-height: .95; text-transform: uppercase; overflow-wrap: anywhere; text-wrap: balance; }
 .tellijad { font-family: var(--kuva); font-weight: 800; font-size: clamp(48px, 10vmin, 112px); line-height: .9; font-variant-numeric: tabular-nums; }
 .alam { font-size: 15px; }
-.valik { display: flex; flex-direction: column; gap: 10px; width: min(280px, 100%); }
-button, .nupp { font: inherit; font-weight: 700; font-size: 18px; cursor: pointer; padding: 14px 22px; border-radius: 999px; border: 2px solid #fff; background: transparent; color: #fff; text-decoration: none; text-align: center; }
-button:hover, .nupp:hover { background: rgba(255,255,255,.14); }
-button.tais { background: #fff; color: #10151f; }
-button.tais:hover { background: #dfe8f8; }
+.vastus { min-height: clamp(76px, 15vmin, 140px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.vali-silt { font-weight: 700; font-size: 18px; padding: 13px 24px; border-radius: 999px; background: #fff; color: #10151f; }
+.kysimus { margin: 0; padding: 4px 20px 16px; text-align: center; }
+.kysimus b { display: block; font-family: var(--kuva); font-weight: 800; font-size: clamp(30px, 6vmin, 52px); line-height: 1; text-transform: uppercase; text-wrap: balance; }
+.nupud button, .nupp { font: inherit; font-weight: 700; font-size: 18px; cursor: pointer; padding: 14px 22px; border-radius: 999px; border: 2px solid #fff; background: transparent; color: #fff; text-decoration: none; text-align: center; }
+.nupud button:hover, .nupp:hover { background: rgba(255,255,255,.14); }
+.nupud button.tais { background: #fff; color: #10151f; }
+.nupud button.tais:hover { background: #dfe8f8; }
 .vs { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #10151f; font-family: var(--kuva); font-weight: 800; font-size: 24px; pointer-events: none; }
 .lopp { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 32px 20px; background: var(--vasak); }
 .lopp .suur { font-family: var(--kuva); font-weight: 800; font-size: clamp(110px, 30vmin, 260px); line-height: .8; }
@@ -54,7 +62,7 @@ button.tais:hover { background: #dfe8f8; }
   .vali { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
   .pool { padding: 14px 16px; gap: 8px; }
   .riba { padding: 10px 16px; } .riba h1 { font-size: 20px; }
-  .valik { flex-direction: row; width: 100%; max-width: 340px; } .valik button { flex: 1; padding: 13px 8px; }
+  .vastus { min-height: 66px; } .vali-silt { font-size: 16px; padding: 10px 20px; } .kysimus { padding: 0 16px 12px; font-size: 15px; }
   .vs { width: 46px; height: 46px; font-size: 19px; }
 }
 @media (prefers-reduced-motion: reduce) { .pool { transition: none; } }
@@ -62,10 +70,11 @@ button.tais:hover { background: #dfe8f8; }
 </head>
 <body>
 <header class="riba"><h1>Kumb on suurem?</h1><div class="skoor"><span>Järjest <b id="skoor">0</b></span><span>Rekord <b id="rekord">0</b></span></div></header>
+<p class="kysimus" id="kysimus"><b>Kummal on rohkem tellijaid?</b>Vajuta sellele kanalile.</p>
 <main class="vali" id="vali">
-  <section class="pool a" id="a"></section>
-  <section class="pool b" id="b"></section>
-  <div class="vs" aria-hidden="true">VS</div>
+  <button class="pool a" id="a" type="button"></button>
+  <button class="pool b" id="b" type="button"></button>
+  <div class="vs" id="vs" aria-hidden="true">VS</div>
 </main>
 <section class="lopp" id="lopp" hidden>
   <p id="lopp-selgitus"></p>
@@ -80,7 +89,7 @@ button.tais:hover { background: #dfe8f8; }
 <script>
 (function () {
   var A = window.EDETABEL, $ = function (id) { return document.getElementById(id); };
-  if (!A) { $('vali').innerHTML = '<section class="pool a"><p>Andmeid ei õnnestunud laadida. Proovi lehte uuesti avada.</p></section>'; return; }
+  if (!A) { $('kysimus').hidden = true; $('vali').innerHTML = '<section class="pool a"><p>Andmeid ei õnnestunud laadida. Proovi lehte uuesti avada.</p></section>'; return; }
   var KOIK = A.kanalid.filter(function (k) { return k.kat !== 'firma' && k.tellijad >= 1000 && k.pilt; })
     .sort(function (x, y) { return y.tellijad - x.tellijad; });
   var nf = new Intl.NumberFormat('et-EE', { useGrouping: true, minimumGroupingDigits: 1 });
@@ -108,49 +117,56 @@ button.tais:hover { background: #dfe8f8; }
     return k;
   }
   function el(silt, klass, tekst) { var e = document.createElement(silt); if (klass) e.className = klass; if (tekst != null) e.textContent = tekst; return e; }
-  function pool(koht, k, peidus) {
-    var s = $(koht); s.className = 'pool ' + koht; s.textContent = '';
+  function pool(koht, k) {
+    var s = $(koht); s.className = 'pool ' + koht; s.textContent = ''; s.disabled = false;
     var img = el('img'); img.alt = ''; img.width = img.height = 176; img.referrerPolicy = 'no-referrer';
     img.src = k.pilt.replace(/=s\d+.*$/, '=s352-c-k-c0x00ffffff-no-rj');
-    s.append(img, el('div', 'nimi', k.nimi));
-    if (!peidus) { s.append(el('div', 'tellijad', arv(k.tellijad)), el('div', 'alam', 'tellijat')); return; }
-    s.append(el('div', 'alam', 'Kas tellijaid on rohkem või vähem kui kanalil ' + a.nimi + '?'));
-    var v = el('div', 'valik'), r = el('button', 'tais', 'Rohkem'), m = el('button', '', 'Vähem');
-    r.type = m.type = 'button'; r.onclick = function () { vasta(true); }; m.onclick = function () { vasta(false); };
-    v.append(r, m); s.append(v);
+    var v = el('span', 'vastus'); v.append(el('span', 'vali-silt', 'Sellel on rohkem'));
+    s.append(img, el('span', 'nimi', k.nimi), v);
   }
-  function voor(fookus) { pool('a', a, false); pool('b', b, true); lukus = false; if (fookus) $('b').querySelector('button').focus({ preventScroll: true }); }
-  function vasta(rohkem) {
+  // Iga voor on kaks uut kanalit, mõlema arv on peidus kuni vastuseni
+  function voor(fookus) {
+    a = uus(null); b = uus(a); pool('a', a); pool('b', b);
+    $('vs').textContent = 'VS'; lukus = false;
+    if (fookus) $('a').focus({ preventScroll: true });
+  }
+  function vasta(valitud) {
     if (lukus) return; lukus = true;
-    var oige = rohkem === (b.tellijad > a.tellijad), s = $('b');
-    s.querySelector('.valik').remove(); s.querySelector('.alam').textContent = 'tellijat';
-    var n = el('div', 'tellijad', '0'); s.insertBefore(n, s.querySelector('.alam'));
-    var algus = null, kestus = rahulik ? 1 : 650;
+    var suurem = a.tellijad > b.tellijad ? 'a' : 'b', oige = valitud === suurem;
+    var arvud = [['a', a], ['b', b]].map(function (x) {
+      var v = $(x[0]).querySelector('.vastus'), n = el('span', 'tellijad', '0');
+      $(x[0]).disabled = true; v.textContent = ''; v.append(n, el('span', 'alam', 'tellijat'));
+      return [n, x[1].tellijad];
+    });
+    var algus = Date.now(), kestus = rahulik ? 1 : 500;
     function valmis() {
-      n.textContent = arv(b.tellijad); s.classList.add(oige ? 'oige' : 'vale');
+      $(suurem).classList.add('oige');
+      $(suurem === 'a' ? 'b' : 'a').classList.add(oige ? 'vaiksem' : 'vale');
+      $('vs').textContent = oige ? '\u2713' : '\u2717';
       if (oige) {
         skoor++; $('skoor').textContent = skoor;
         if (skoor > rekord) { rekord = skoor; $('rekord').textContent = rekord; try { localStorage.setItem('kumb-rekord', rekord); } catch (e) {} }
       }
-      $('teade').textContent = (oige ? 'Õige. ' : 'Vale. ') + b.nimi + ': ' + arv(b.tellijad) + ' tellijat.';
-      setTimeout(function () { if (oige) { a = b; b = uus(a); voor(true); } else lopp(); }, oige ? 950 : 1700);
+      $('teade').textContent = (oige ? 'Õige. ' : 'Vale. ') + a.nimi + ': ' + arv(a.tellijad) + ' tellijat. ' + b.nimi + ': ' + arv(b.tellijad) + ' tellijat.';
+      setTimeout(function () { if (oige) voor(true); else lopp(); }, oige ? 1400 : 2200);
     }
     // setTimeout, mitte requestAnimationFrame: taustal olev leht jääks muidu poole peale seisma
     (function samm() {
-      if (algus === null) algus = Date.now();
       var t = Math.min(1, (Date.now() - algus) / kestus);
-      n.textContent = arv(Math.round(b.tellijad * (1 - Math.pow(1 - t, 3))));
+      arvud.forEach(function (x) { x[0].textContent = arv(Math.round(x[1] * (1 - Math.pow(1 - t, 3)))); });
       if (t < 1) setTimeout(samm, 16); else valmis();
     })();
   }
+  $('a').onclick = function () { vasta('a'); };
+  $('b').onclick = function () { vasta('b'); };
   function lopp() {
-    $('vali').hidden = true; $('lopp').hidden = false;
+    $('vali').hidden = $('kysimus').hidden = true; $('lopp').hidden = false;
     $('lopp-selgitus').textContent = b.nimi + ': ' + arv(b.tellijad) + ' tellijat. ' + a.nimi + ': ' + arv(a.tellijad) + '.';
     $('lopp-arv').textContent = skoor;
     $('lopp-tekst').textContent = skoor === 0 ? 'Esimene läks mööda' : skoor === 1 ? 'õige vastus' : skoor < 10 ? 'õiget järjest' : 'õiget järjest. Sa tõesti vaatad Eesti YouTube\u2019i';
     $('lopp-tekst').focus({ preventScroll: true });
   }
-  function algus() { skoor = 0; $('skoor').textContent = 0; hiljuti = []; a = uus(null); b = uus(a); $('lopp').hidden = true; $('vali').hidden = false; voor(false); $('jaga').textContent = 'Jaga tulemust'; }
+  function algus() { skoor = 0; $('skoor').textContent = 0; hiljuti = []; $('lopp').hidden = true; $('vali').hidden = $('kysimus').hidden = false; voor(false); $('jaga').textContent = 'Jaga tulemust'; }
   $('uuesti').onclick = algus;
   $('jaga').onclick = function () {
     var url = '{{AADRESS}}/kumb/', t = 'Kumb Eesti YouTuber on suurem? Sain ' + skoor + ' õiget järjest. Palju sina saad?', nupp = this;

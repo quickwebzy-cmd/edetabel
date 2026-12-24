@@ -27,6 +27,10 @@ HETKED = os.environ.get("EDETABEL_HETKED") or os.path.join(SIIN, "andmed", "hetk
 VALJUND = os.environ.get("EDETABEL_VALJUND") or os.path.join(SIIN, "sait", "andmed.js")
 VIIMANE = os.path.join(HETKED, "viimane.json")  # täielik viimane seis koos videotega
 
+# Kanali vaatamiste arv hüppas, aga videote vaatamised seda ei kinnita: kasvu loeme alles sellest hetktõmmisest.
+# Lolala: 22.–23.12 +667 026, samal ajal said 15 viimast videot kokku umbes 12 000 vaatamist juurde.
+KASV_ALATES = {"UCMs1kSXBvdz6FNUspm2awmg": "2026-12-23"}
+
 
 def luhike(hetk):
     """Ajaloo jaoks piisab numbritest, videod on ainult failis viimane.json."""
@@ -127,7 +131,12 @@ def ehita():
     h30 = hetk_paevi_tagasi(30)
     algus = loe(failid[0]) if len(failid) > 1 else None
 
+    parandus = {kp: loe(os.path.join(HETKED, kp + ".json")) for kp in set(KASV_ALATES.values()) if kp in kuupaevad}
+
     def vahe(cid, vana, voti, nyyd):
+        alates = KASV_ALATES.get(cid)
+        if voti == "vaatamisi" and vana and alates and vana["kuupaev"] < alates:
+            vana = parandus.get(alates) if alates < uus["kuupaev"] else None
         if not vana or cid not in vana["kanalid"]:
             return None
         v = vana["kanalid"][cid].get(voti)
